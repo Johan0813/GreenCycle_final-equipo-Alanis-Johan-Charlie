@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TreeCareController;
+use App\Http\Controllers\TreeHarvestController;
 use App\Http\Controllers\TreesController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,5 +34,8 @@ Route::name('greencycle.')
 
             Route::post('trees/{tree}/care', [TreeCareController::class, 'care'])
                 ->name('trees.care');
+
+            Route::post('trees/{tree}/harvest', [TreeHarvestController::class, 'harvest'])
+                ->name('trees.harvest');
         });
     });
