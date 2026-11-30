@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\TreeCareController;
 use App\Http\Controllers\TreeHarvestController;
 use App\Http\Controllers\TreesController;
@@ -37,5 +38,11 @@ Route::name('greencycle.')
 
             Route::post('trees/{tree}/harvest', [TreeHarvestController::class, 'harvest'])
                 ->name('trees.harvest');
+
+            Route::get('items', [ShopController::class, 'index'])
+                ->name('items.index');
+
+            Route::get('items/{item}', [ShopController::class, 'show'])
+                ->name('items.show');
         });
     });
