@@ -3,37 +3,52 @@
 namespace App\Services;
 
 use App\Models\Trees;
+use Carbon\CarbonInterface;
 
 class TreeHealthService
 {
-    public function applyDecay(Trees $tree): int
-    {
+    public function applyDecay(
+        Trees $tree,
+        ?CarbonInterface $at = null
+    ): int {
+        if (! in_array($tree->status, ['ACTIVE', 'MATURE'], true)) {
+            return 0;
+        }
+
+        $at ??= now();
+
         $start = $tree->last_cared_at ?? $tree->created_at;
 
         if ($start === null) {
             return 0;
         }
 
-        if ($tree->last_decay_at !== null &&
-            $tree->last_decay_at->greaterThan($start)) {
+        if (
+            $tree->last_decay_at !== null &&
+            $tree->last_decay_at->gt($start)
+        ) {
             $start = $tree->last_decay_at;
         }
 
-        $hours = $start->diffInSeconds(now(), false) / 3600;
+        $seconds = $start->diffInSeconds($at, false);
+        $periods = (int) floor($seconds / 86400);
 
-        if ($hours < 24) {
+        if ($periods < 1) {
             return 0;
         }
 
-        $periods = (int) floor($hours / 24);
+        $before = $tree->health;
 
-        $previousHealth = $tree->health;
-        $tree->health = max(0, $tree->health - ($periods * 20));
+        $tree->health = max(
+            0,
+            $tree->health - ($periods * 20)
+        );
 
-        $tree->last_decay_at = $start->copy()->addHours($periods * 24);
+        $tree->last_decay_at = $start->copy()
+            ->addHours($periods * 24);
 
         $tree->save();
 
-        return $previousHealth - $tree->health;
+        return $before - $tree->health;
     }
 }

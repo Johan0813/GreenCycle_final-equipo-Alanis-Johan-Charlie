@@ -26,10 +26,10 @@ class ShopTest extends TestCase
 
     public function test_guest(): void
     {
-        $this->getJson('/api/items')
+        $this->getJson('/api/shop/items')
             ->assertUnauthorized();
 
-        $this->getJson('/api/items/1')
+        $this->getJson('/api/shop/items/1')
             ->assertUnauthorized();
     }
 
@@ -41,7 +41,7 @@ class ShopTest extends TestCase
         $this->createItem('Water');
 
         $this->actingAs($user)
-            ->getJson('/api/items')
+            ->getJson('/api/shop/items')
             ->assertOk()
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('data.0.name', 'Fertilizer')
@@ -54,7 +54,7 @@ class ShopTest extends TestCase
         $item = $this->createItem();
 
         $this->actingAs($user)
-            ->getJson("/api/items/{$item->id_item}")
+            ->getJson("/api/shop/items/{$item->id_item}")
             ->assertOk()
             ->assertJsonPath('data.id_item', $item->id_item)
             ->assertJsonPath('data.name', 'Fertilizer')
@@ -66,7 +66,7 @@ class ShopTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->getJson('/api/items')
+            ->getJson('/api/shop/items')
             ->assertOk()
             ->assertJsonCount(0, 'data');
     }
@@ -76,7 +76,7 @@ class ShopTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->getJson('/api/items/999999')
+            ->getJson('/api/shop/items/999999')
             ->assertNotFound();
     }
 }

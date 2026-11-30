@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\ItemUseController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\TreeCareController;
 use App\Http\Controllers\TreeHarvestController;
@@ -39,10 +42,19 @@ Route::name('greencycle.')
             Route::post('trees/{tree}/harvest', [TreeHarvestController::class, 'harvest'])
                 ->name('trees.harvest');
 
-            Route::get('items', [ShopController::class, 'index'])
+            Route::get('shop/items', [ShopController::class, 'index'])
                 ->name('items.index');
 
-            Route::get('items/{item}', [ShopController::class, 'show'])
+            Route::get('shop/items/{item}', [ShopController::class, 'show'])
                 ->name('items.show');
+
+            Route::post('shop/purchases', [PurchaseController::class, 'store'])
+                ->name('purchases.store');
+
+            Route::get('inventory', [InventoryController::class, 'index'])
+                ->name('inventory.index');
+
+            Route::post('inventory/{item}/use', [ItemUseController::class, 'store'])
+                ->name('items.use');
         });
     });

@@ -22,6 +22,9 @@ class Trees extends Model
         'next_care_at',
         'last_decay_at',
         'harvested_at',
+        'boost_until',
+        'water_until',
+        'next_water_at',
     ];
 
     protected $attributes = [
@@ -41,6 +44,9 @@ class Trees extends Model
             'next_care_at' => 'datetime',
             'last_decay_at' => 'datetime',
             'harvested_at' => 'datetime',
+            'boost_until' => 'datetime',
+            'water_until' => 'datetime',
+            'next_water_at' => 'datetime',
         ];
     }
 

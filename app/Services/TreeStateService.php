@@ -8,11 +8,7 @@ class TreeStateService
 {
     public function updateState(Trees $tree): void
     {
-        if ($tree->status === 'MATURE') {
-            return;
-        }
-
-        if ($tree->status === 'DEAD') {
+        if (! in_array($tree->status, ['ACTIVE', 'MATURE'], true)) {
             return;
         }
 
