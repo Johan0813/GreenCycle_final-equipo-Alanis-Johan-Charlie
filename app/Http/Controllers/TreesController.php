@@ -3,39 +3,63 @@
 namespace App\Http\Controllers;
 
 use App\Models\Trees;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TreesController extends Controller
 {
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        $trees = Trees::all();
+        $trees = $request->user()
+            ->trees()
+            ->with('seedType')
+            ->orderByDesc('id_tree')
+            ->get();
 
-        return view('list', compact('trees'));
+        return response()->json([
+            'data' => $trees,
+        ], 200);
     }
 
-    public function show($id)
+    public function show(Request $request, Trees $tree): JsonResponse
     {
-        $tree = Trees::find($id);
-        if ($tree) {
-            return view('show', compact('tree'));
-        } else {
-            return 'Árbol no encontrado';
-        }
+        abort_unless(
+            $tree->id_user == $request->user()->id_user,
+            404,
+            'Árbol no encontrado.'
+        );
+
+        $tree->load('seedType');
+
+        return response()->json([
+            'data' => $tree,
+        ], 200);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
-        $tree = new Trees;
+        $validated = $request->validate([
+            'id_seed_type' => [
+                'required',
+                'integer',
+                Rule::exists('seed_types', 'id_seed_type'),
+            ],
+        ]);
 
-        $tree->level = 0;
-        $tree->health = 100;
-        $tree->progress = 0;
-        $tree->status = 'ACTIVE';
+        $tree = $request->user()->trees()->create([
+            'id_seed_type' => $validated['id_seed_type'],
+            'level' => 0,
+            'health' => 100,
+            'progress' => 0,
+            'status' => 'ACTIVE',
+        ]);
 
-        $tree->save();
+        $tree->load('seedType');
 
-        return view('tree', compact('tree'));
-
+        return response()->json([
+            'message' => 'Árbol plantado correctamente.',
+            'data' => $tree,
+        ], 201);
     }
 }

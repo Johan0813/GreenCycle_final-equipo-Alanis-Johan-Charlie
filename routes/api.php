@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TreeCareController;
+use App\Http\Controllers\TreesController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('greencycle.')
@@ -21,8 +22,16 @@ Route::name('greencycle.')
             Route::post('logout', [AuthController::class, 'logout'])
                 ->name('logout');
 
+            Route::get('trees', [TreesController::class, 'index'])
+                ->name('trees.index');
+
+            Route::get('trees/{tree}', [TreesController::class, 'show'])
+                ->name('trees.show');
+
+            Route::post('trees', [TreesController::class, 'store'])
+                ->name('trees.store');
+
             Route::post('trees/{tree}/care', [TreeCareController::class, 'care'])
                 ->name('trees.care');
-
         });
     });
