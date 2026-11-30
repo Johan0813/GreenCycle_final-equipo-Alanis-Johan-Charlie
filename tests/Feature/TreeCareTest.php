@@ -141,20 +141,21 @@ class TreeCareTest extends TestCase
             'id_user' => $user->id_user,
             'id_seed_type' => $seedType->id_seed_type,
         ]);
-
         $this->actingAs($user);
 
         $this->postJson("/api/trees/{$tree->id_tree}/care")
             ->assertStatus(200);
 
-        $response = $this->postJson("/api/trees/{$tree->id_tree}/care");
+        $beforeRetry = $tree->fresh()->getRawOriginal();
+        $this->travel(5)->minutes();
 
-        $response->assertStatus(409)
+        $this->postJson("/api/trees/{$tree->id_tree}/care")
+            ->assertStatus(409)
             ->assertJsonStructure(['message', 'next_care_at']);
 
         $tree->refresh();
-
         $this->assertEquals(1, $tree->progress);
+        $this->assertSame($beforeRetry, $tree->getRawOriginal());
     }
 
     public function test_level_up(): void
