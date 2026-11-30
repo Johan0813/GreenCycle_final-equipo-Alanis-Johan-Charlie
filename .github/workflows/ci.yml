@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - Alanis
   pull_request:
     branches:
       - main
+      - Alanis
 
 permissions:
   contents: read
