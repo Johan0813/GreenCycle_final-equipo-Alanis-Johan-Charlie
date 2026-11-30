@@ -195,29 +195,29 @@ class TreeEffectTest extends TestCase
     }
 
     public function test_sync_command(): void
-        {
-            $this->travelTo(now()->startOfSecond());
+    {
+        $this->travelTo(now()->startOfSecond());
 
-            $user = User::factory()->create();
-            $tree = $this->makeTree($user);
+        $user = User::factory()->create();
+        $tree = $this->makeTree($user);
 
-            $this->travelTo(now()->addDay());
+        $this->travelTo(now()->addDay());
 
-            $this->artisan('trees:sync')->assertExitCode(0);
+        $this->artisan('trees:sync')->assertExitCode(0);
 
-            $this->assertEquals(80, $tree->fresh()->health);
+        $this->assertEquals(80, $tree->fresh()->health);
 
-            $this->artisan('trees:sync')->assertExitCode(0);
+        $this->artisan('trees:sync')->assertExitCode(0);
 
-            $this->assertEquals(80, $tree->fresh()->health);
+        $this->assertEquals(80, $tree->fresh()->health);
 
-            $this->travelTo(now()->addDays(4));
+        $this->travelTo(now()->addDays(4));
 
-            $this->artisan('trees:sync')->assertExitCode(0);
+        $this->artisan('trees:sync')->assertExitCode(0);
 
-            $this->assertEquals(0, $tree->fresh()->health);
-            $this->assertSame('DEAD', $tree->fresh()->status);
+        $this->assertEquals(0, $tree->fresh()->health);
+        $this->assertSame('DEAD', $tree->fresh()->status);
 
-            $this->travelBack();
-}
+        $this->travelBack();
+    }
 }

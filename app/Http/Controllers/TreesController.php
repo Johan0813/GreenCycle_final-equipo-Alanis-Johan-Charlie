@@ -5,35 +5,38 @@ namespace App\Http\Controllers;
 use App\Models\Inventory;
 use App\Models\SeedType;
 use App\Models\Trees;
-use App\Services\TreeSyncService;
 use App\Services\ApiOperationService;
+use App\Services\TreeSyncService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class TreesController extends Controller
 {
-    public function index( Request $request, TreeSyncService $sync): JsonResponse {
-    $trees = $request->user()
-        ->trees()
-        ->with('seedType')
-        ->orderByDesc('id_tree')
-        ->get()
-        ->map(fn (Trees $tree) => $sync->sync($tree));
+    public function index(Request $request, TreeSyncService $sync): JsonResponse
+    {
+        $trees = $request->user()
+            ->trees()
+            ->with('seedType')
+            ->orderByDesc('id_tree')
+            ->get()
+            ->map(fn (Trees $tree) => $sync->sync($tree));
 
-    return response()->json([
-        'data' => $trees,
-    ], 200);
-}
+        return response()->json([
+            'data' => $trees,
+        ], 200);
+    }
 
-    public function show(Request $request, Trees $tree, TreeSyncService $sync ): JsonResponse {
+    public function show(Request $request, Trees $tree, TreeSyncService $sync): JsonResponse
+    {
         abort_unless(
             (int) $tree->id_user === (int) $request->user()->id_user, 404,
-                'Arbol no encontrado.');
+            'Arbol no encontrado.');
 
         $tree = $sync->sync($tree);
 
-            return response()->json([ 'data' => $tree, ], 200); }
+        return response()->json(['data' => $tree], 200);
+    }
 
     public function store(
         Request $request,

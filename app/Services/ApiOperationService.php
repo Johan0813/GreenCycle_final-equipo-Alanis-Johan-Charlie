@@ -27,8 +27,7 @@ class ApiOperationService
                 'regex:/\A[A-Za-z0-9_-]+\z/',
             ],
         ], [
-            'idempotency_key.required' =>
-                'Debes enviar una clave unica en el encabezado Idempotency-Key.',
+            'idempotency_key.required' => 'Debes enviar una clave unica en el encabezado Idempotency-Key.',
         ])->validate();
 
         $key = $data['idempotency_key'];
