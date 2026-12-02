@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function (): void {
-            $user = User::factory()->create([
+            User::factory()->create([
                 'name' => 'Jorge Miranda',
                 'email' => 'miranda@proyecto.com',
                 'coins' => 100,
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 'item_type' => 'SEED',
             ]);
 
-            $basicSeed = SeedType::create([
+            SeedType::create([
                 'id_item' => $basicSeedItem->id_item,
                 'name' => 'Árbol básico',
                 'cares_per_level' => 5,
@@ -74,18 +74,6 @@ class DatabaseSeeder extends Seeder
             foreach ($products as $product) {
                 Item::create($product);
             }
-
-            $user->trees()->create([
-                'id_seed_type' => $basicSeed->id_seed_type,
-                'health' => 60,
-                'status' => 'ACTIVE',
-            ]);
-
-            $user->trees()->create([
-                'id_seed_type' => $basicSeed->id_seed_type,
-                'level' => config('game.max_level'),
-                'status' => 'MATURE',
-            ]);
         });
     }
 }
